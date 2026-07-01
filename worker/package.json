@@ -15,6 +15,7 @@
     "@types/mongoose": "^5.11.96",
     "@upstash/redis": "^1.38.0",
     "dotenv": "^17.4.2",
+    "e2b": "^2.31.0",
     "mongoose": "^9.7.3",
     "typescript": "^6.0.3"
   }
