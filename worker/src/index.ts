@@ -85,5 +85,8 @@ while (true) {
         }
       );
     }
+    finally {
+      await sandbox.kill();
+    }
   }
 }

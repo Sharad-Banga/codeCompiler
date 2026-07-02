@@ -4,10 +4,16 @@ import { Redis } from '@upstash/redis'
 import { Job } from "./db.js";
 import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
+import cors from "cors";
 dotenv.config();
 
 
 const app = express();
+
+app.use(cors({
+  origin: "http://localhost:5173",
+  credentials: true,
+}));
 
 app.use(express.json());
 app.use(cookieParser());
@@ -36,7 +42,11 @@ app.post('/submission', async (req , res)=>{
   //send job id into redis
   await redis.lpush("submission-queue", newJobId.toString());
 
-  res.cookie("jobId",newJobId.toString());
+  res.cookie("jobId", newJobId.toString(), {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: false,
+  });
 
   res.json({
     "message" : "SUMITTED"
@@ -48,10 +58,10 @@ app.post('/submission', async (req , res)=>{
 app.get("/get-res" ,async(req , res)=>{
 
   const {jobId} =  req.cookies;
-  console.log("mmmmmmm",jobId);
+  console.log("mmmmmmm",req.cookies);
   
 
-  const job = await Job.find({
+  const job = await Job.findOne({
     _id :jobId
   })
 
