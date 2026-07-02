@@ -94,7 +94,7 @@ function App() {
         {/* Top bar */}
         <header className="flex h-16 shrink-0 items-center justify-between border-b border-border bg-card px-6 shadow-sm">
           <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary font-mono text-sm font-bold text-primary-foreground">
+            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-gray-800 font-mono text-sm font-bold text-primary-foreground">
               &gt;_
             </div>
             <div>
@@ -154,7 +154,7 @@ function App() {
                 ref={codeRef}
                 spellCheck={false}
                 placeholder="Write your code here..."
-                className="w-full flex-1 resize-none rounded-md border border-input bg-card p-4 font-mono text-sm leading-relaxed text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring"
+                className="w-full flex-1 resize-none rounded-md border border-input bg-gray-950 p-4 font-mono text-sm leading-relaxed text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring"
                 
               />
             </div>
@@ -167,7 +167,7 @@ function App() {
                 ref={inputRef}
                 spellCheck={false}
                 placeholder="Optional program input..."
-                className="w-full flex-1 resize-none rounded-md border border-input bg-card p-4 font-mono text-sm leading-relaxed text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring"
+                className="w-full flex-1 resize-none rounded-md border border-input bg-gray-970 p-4 font-mono text-sm leading-relaxed text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring"
               />
             </div>
           </div>
