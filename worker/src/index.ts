@@ -31,19 +31,34 @@ while (true) {
     try{
         switch (job?.language) {
           case "js":
-            await sandbox.files.write("main.js", job.code);
-            result = await sandbox.commands.run("node main.js");
+            const wrappedCode = `
+              const fs = require("fs");
+              const data = fs.readFileSync(0, "utf8").trim().split(/\\r?\\n/);
+              let index = 0;
+              function input() {
+                return data[index++];
+              }
+              ${job.code}
+            `;
+            await sandbox.files.write("main.js", wrappedCode);
+            result = await sandbox.commands.run(
+              `printf '%s' '${job.stdin}' | node main.js`
+            );
             break;
 
           case "python":
             await sandbox.files.write("main.py", job.code);
-            result = await sandbox.commands.run("python3 main.py");
+            result = await sandbox.commands.run(
+              `printf '%s' '${job.stdin}' | python3 main.py`
+            );
             break;
 
           case "cpp":
             await sandbox.files.write("main.cpp", job.code);
             await sandbox.commands.run("g++ main.cpp -o main");
-            result = await sandbox.commands.run("./main");
+            result = await sandbox.commands.run(
+              `printf '%s' '${job.stdin}' | ./main`
+            );
             break;
         }
       console.log("resss  :",result)
@@ -55,16 +70,20 @@ while (true) {
       })
 
     }
-    catch(e:any){
-      console.log("eeeeeeeeeeee",e.result["stderr"])
+    catch (e: any) {
+      console.error("Error:", e);
 
-      await Job.updateOne({_id :jobId},{
-        stderr : e.result["stderr"],
-        status : "failed"
-      })
+      await Job.updateOne(
+        { _id: jobId },
+        {
+          stderr:
+            e?.result?.stderr ??
+            e?.stderr ??
+            e?.message ??
+            "Unknown error",
+          status: "failed",
+        }
+      );
     }
-
-
-
   }
 }
